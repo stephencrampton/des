@@ -23,7 +23,7 @@ Open the directories to inspect Pascal (`.PAS`) and assembler/macro (`.MAR`, `.I
   - Install the SIMH VAX emulator (macOS example):
 
 ```bash
-brew install simh
+brew install open-simh
 # then run an appropriate VAX model (e.g. vax780) and install a VAX OS image (VMS/Ultrix/BSD)
 vax780
 ```
@@ -43,13 +43,6 @@ fpc path/to/DES.PAS
 **Notes and caveats**
 - This is archival, historical code. It is not guaranteed to compile on modern toolchains without modification.
 - No license file is included in the tree; if you plan to redistribute or reuse code, verify provenance and add an appropriate license.
-
-**Next steps / suggestions**
-- If you want, I can:
-  - Attempt a minimal port of a small module to Free Pascal.
-  - Prepare a SIMH guide (step-by-step) to boot a VAX image and build these sources inside the emulator.
-
-If you'd like me to proceed with either step, tell me which one and I'll prepare the necessary files and instructions.
 
 **Getting Started**
 
@@ -112,4 +105,3 @@ If you prefer VMS, see `configs/vax780-vms.ini` and [docs/VMS-Docker-Quickstart.
 - Compile quickstart (Free Pascal): [docs/Compile-Quickstart.md](docs/Compile-Quickstart.md)
 - SIMH + general setup: [docs/SIMH-VAX-Guide.md](docs/SIMH-VAX-Guide.md)
 - Undergraduate thesis: [docs/DataEncryptionStandard.pdf](docs/DataEncryptionStandard.pdf)
-
