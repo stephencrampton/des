@@ -1,0 +1,13 @@
+# Example SIMH commands for starting a VAX instance.
+# Edit paths to match files you bind-mount into the container (e.g. /workdir/vaxdisk.dsk)
+# Lines beginning with # are comments and ignored by the simulator when fed via stdin.
+
+# Attach a disk image (example uses rk0 device)
+attach rk0 vaxdisk.dsk
+
+# Attach a tape image (install tape or boot tape) if you have one
+# attach tq0 vaxos.boot.tap
+
+# Boot from appropriate device (varies by OS). Commonly: boot rk0 or boot tq0
+# Replace with the boot command your OS requires; for some images `boot` is sufficient.
+boot

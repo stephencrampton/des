@@ -1,0 +1,17 @@
+# Example SIMH commands for booting VAX/VMS (edit filenames to match your files)
+# Place your VMS installation tape image as `vms_install.tap` or change the name below.
+
+# Attach primary disk image
+attach rk0 vaxdisk.dsk
+
+# Attach the VMS installation tape (or a prebuilt VMS boot tape)
+attach tq0 vms_install.tap
+
+# (Optional) Attach console or additional devices if needed
+# attach rq0 extra.dsk
+
+# Boot from the tape to start installation; replace with `boot rk0` if the disk image
+# already contains an installed VMS system.
+boot tq0
+
+# End of file

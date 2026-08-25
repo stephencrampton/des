@@ -1,0 +1,40 @@
+PROCEDURE Select(VAR ml: side_type;
+VAR m2: key3 type;
+VAR perm: ebit_ type);
+
+=o Se Se SO TO
+
+sentry Select, “m<r2,r3,r4,r5>
+movtc #48, @12(ap), #0, @4(ap), #48, @8(ap)
+ret
+
+PROCEDURE SelectP(VAR ml: sout_type;
+VAR m2: side type;
+VAR perm: p_ type);
+
+~e TO Vo TO TO
+
+eentry SelectP, “m<r2,r3,r4,r5>
+
+movtc #32, @12(ap), #0, @4(ap), #32, @8(ap)
+ret
+
+-end
+
+D.2 MOVE »MAR: Move Matrix Subroutine
+
+External Procedures for Data Encryption Standard:
+Move matrix ml to matrix m2
+
+PROCEDURE Movem(VAR ml, m2: side_type);
+
+se we WO TE WO Ve WE
+
+eentry Movem, “m<r2,r3,r4,r5>
+movc3 #32, @4(ap), @8(ap)
+ret
+
+-end
+
+- 63 -
+
