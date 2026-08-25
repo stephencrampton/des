@@ -1,117 +1,41 @@
-C.2 DDSDEMO .PAS: The Main Program
+PROGRAM DDS_Demonstration(input, output);
+CONST matrix_max = 7; message_max = 7; key_file = 'KEY.FIL';
+TYPE byte = 0..255; message_type = ARRAY [0..message_max] OF byte;
+%INCLUDE 'DESCNST.INC'
+%INCLUDE 'DDSCNST.INC'
+VAR message: message_type; key: key_type; key2: key2_type;
 
-PROGRAM DDS _Demonstration(input, output);
-
-CONST
-key file = 'KEY.FIL';
-
-%INCLUDE 'DESCNST. INC'
-%INCLUDE 'DDSCNST. INC’
-
-VAR
-message: message type;
-key: key type;
-key2: key2_ type;
-
-PROCEDURE read_message(VAR message: message type);
-
-VAR
-i, as byte;
-
+PROCEDURE Read_Message(VAR message: message_type);
+VAR i, a: byte;
 BEGIN
-writeln('DATA DECRYPTION STANDARD - Demonstration Program' );
-writeln;
-writeln('Enter Ciphertext(', message max + 1: 0, ' bytes): ');
-FOR i := 0 TO message max DO
-BEGIN
-write('Byte #': 30, i+ 1: 1, ': '):
-a := 0;
-
-readln(a);
-message[i] := a MOD 256
-END?
-writeln;
-write('Press Return when Ready: ');
-readln;
-writeln(chr(12));
-writeln('DATA DECRYPTION STANDARD - Demonstration Program');
-writeln;
-write(' Message = ');
-FOR i := 0 TO message_max DO
-IF (message[i] >= ord(' ')) AND (message[i] <= ord('~')) THEN
-write(chr(message[i]): 4)
-ELSE
-
-- 58 -
-
-write(' ': 4);
-writeln:
-write('ASCII Values = ');
-FOR i := 0 TO message max DO
-write(message[i]: 4);
-writeln
-END; { read_message }
+  writeln('Enter Ciphertext(8 bytes):');
+  FOR i := 0 TO message_max DO
+  BEGIN write('Byte #', i + 1:1, ': '); readln(a); message[i] := a MOD 256 END
+END;
 
 %INCLUDE 'DESSBOX.INC'
 %INCLUDE 'DESPICKD.INC'
 %INCLUDE 'DESEXT.INC'
 
-PROCEDURE read_key(VAR key: key type;
-VAR key2: key2_type);
-
-VAR
-f:; file OF key type;
-temp: key2_ type;
-i, j: byte;
-
-BEGIN { read_key }
-writeln;
-write('Reading Key... ');
-open(f, key file, OLD);
-reset(f);
-read(f, key);
-close(f);
-permkey(key, temp, pcl);
-permk2(temp, key2, shll);
-writeln('Done')
-
-END; { read_key }
+PROCEDURE Read_Key(VAR key: key_type; VAR key2: key2_type);
+VAR f: FILE OF key_type; temp: key2_type;
+BEGIN
+  open(f, key_file, OLD); reset(f); read(f, key); close(f);
+  permkey(key, temp, pc1); permk2(temp, key2, shr2); permk2(key2, temp, shr1);
+  key2 := temp
+END;
 
 %INCLUDE 'DDSDEMO.INC'
 
-- 59 -
-
-PROCEDURE write message(message: message type);
-
-VAR
-i: byte;
+PROCEDURE Write_Message(message: message_type);
+VAR i: byte;
+BEGIN
+  write('Decrypted: ');
+  FOR i := 0 TO message_max DO write(chr(message[i]));
+  writeln
+END;
 
 BEGIN
-writeln;
-writeln;
-write(' Decrypted = ');
-FOR i := 0 TO message max DO
-IF (message[i] >= ord(' ')) AND (message[i] <= ord('~')) THEN
-write(chr(message[i]): 4)
-
-ELSE
-write(' 's 4);
-writeln;
-write('ASCII Values = ');
-
-FOR i := 0 TO message max DO
-write(messageli]: 4);
-writeln
-END:
-
-BEGIN { MAIN }
-read_message(message) ;
-read_key(key, key2);
-DDS_DEMO(message, key, key2);
-
-write_message(message)
-
+  Read_Message(message); Read_Key(key, key2);
+  DDS_DEMO(message, key, key2); Write_Message(message)
 END.
-
-- 60 -
-

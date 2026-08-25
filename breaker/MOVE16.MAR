@@ -1,0 +1,7 @@
+	.title	MOVE16
+
+	.entry	Movem,^m<r2,r3,r4,r5>
+	movc3	#8,@4(ap),@8(ap)
+	ret
+
+	.end

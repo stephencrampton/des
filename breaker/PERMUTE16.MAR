@@ -1,0 +1,27 @@
+	.title	PERMUTE16
+
+	.entry	Permkey,^m<r2,r3,r4,r5>
+	movtc	#12,@12(ap),#0,@4(ap),#12,@8(ap)
+	ret
+
+	.entry	Permute,^m<r2,r3,r4,r5>
+	movtc	#16,@12(ap),#0,@4(ap),#16,@8(ap)
+	ret
+
+	.entry	Permk2,^m<r2,r3,r4,r5>
+	movtc	#12,@12(ap),#0,@4(ap),#12,@8(ap)
+	ret
+
+	.entry	Pickk3,^m<r2,r3,r4,r5>
+	movtc	#8,@12(ap),#0,@4(ap),#8,@8(ap)
+	ret
+
+	.entry	Select,^m<r2,r3,r4,r5>
+	movtc	#8,@12(ap),#0,@4(ap),#8,@8(ap)
+	ret
+
+	.entry	SelectP,^m<r2,r3,r4,r5>
+	movtc	#8,@12(ap),#0,@4(ap),#8,@8(ap)
+	ret
+
+	.end

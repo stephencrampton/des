@@ -1,44 +1,7 @@
-PROCEDURE Select(VAR ml: side type;
-VAR m2: key3 type;
-VAR perm: ebit_type);
+	.title	MOVE16
 
-™~e Wo ee WO We
+	.entry	Movem,^m<r2,r3,r4,r5>
+	movc3	#8,@4(ap),@8(ap)
+	ret
 
--entry Select, *“m<r2,r3,r4,r5>
-movtc #8, @12(ap), #0, @4(ap), #8, @8 (ap)
-ret
-
-PROCEDURE SelectP(VAR ml: sout_type;
-VAR m2: side type;
-VAR perm: p_type);
-
-=e So Te SO VO
-
-eentry SelectP, “m<r2,r3,r4,r5>
-
-movtc #8, @12(ap), #0, @4(ap), #8, @8(ap)
-ret
-
--end
-
-D.4 MOVE1E6 MAR: Move Matrix For 16 Bit DES
-
-External Procedures for Data Encryption Standard:
-
-Move matrix ml to matrix m2
-
-=e GSO TO VO TO
-
-PROCEDURE Movem(VAR ml, m2: side type);
-
-=e VO
-
-eentry Movem, “m<r2,r3,r4,r5>
-movc3 #8, @4(ap), @8(ap)
-
-ret
-
--end
-
-- 65 -
-
+	.end

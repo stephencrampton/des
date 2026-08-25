@@ -1,92 +1,27 @@
-Appendix D
+	.title	PERMUTE
 
-Assembly Language Subroutines
+	.entry	Permkey,^m<r2,r3,r4,r5>
+	movtc	#56,@12(ap),#0,@4(ap),#56,@8(ap)
+	ret
 
-D.1 PERMUTE .MAR: Permutation Subroutines
+	.entry	Permute,^m<r2,r3,r4,r5>
+	movtc	#64,@12(ap),#0,@4(ap),#64,@8(ap)
+	ret
 
-BO NH VS VWO WE WE WYO BO
+	.entry	Permk2,^m<r2,r3,r4,r5>
+	movtc	#56,@12(ap),#0,@4(ap),#56,@8(ap)
+	ret
 
-=o NO we
+	.entry	Pickk3,^m<r2,r3,r4,r5>
+	movtc	#48,@12(ap),#0,@4(ap),#48,@8(ap)
+	ret
 
-=e ND TO VE
+	.entry	Select,^m<r2,r3,r4,r5>
+	movtc	#48,@12(ap),#0,@4(ap),#48,@8(ap)
+	ret
 
-=e %O TO VE VO
+	.entry	SelectP,^m<r2,r3,r4,r5>
+	movtc	#32,@12(ap),#0,@4(ap),#32,@8(ap)
+	ret
 
-External Procedures for Data Encryption Standard.
-Permutate matrix ml to matrix m2 by way of permutation
-Matrix perm.
-
-PROCEDURE Permkey(VAR ml: key type;
-VAR m2: key2_ type;
-VAR perm: pcl_type);
-
-eentry Permkey, “m<r2,r3,r4,r5>
-movtc #56, @12(ap), #0, @4(ap), #56, @8(ap)
-ret
-
-PROCEDURE Permute(VAR ml, m2, perm: matrix type);
-eentry Permute, “m<r2,r3,r4,r5>_ -
-
-movtc #64, @12(ap), #0, @4(ap), #64, @8(ap)
-
-ret
-
-PROCEDURE Permk2(VAR ml, m2: key2_type;
-VAR perm: pcl_ type);
-
-sentry Permk2, “m<r2,r3,r4,r5>
-movtc #56, @12(ap), #0, @4(ap), #56, @8(ap)
-ret
-PROCEDURE Pickk3(VAR ml: key2_ type;
-VAR m2: key3_ type;
-VAR perm: pc2_type);
-
-sentry Pickk3, “m<r2,r3,r4,r5>
-
-- 61 -
-
-movtc #48, @12(ap), #0, @4(ap), #48, @8(ap)
-ret
-
-- 62 -
-
-PROCEDURE Select(VAR ml: side_type;
-VAR m2: key3 type;
-VAR perm: ebit_ type);
-
-=o Se Se SO TO
-
-sentry Select, “m<r2,r3,r4,r5>
-movtc #48, @12(ap), #0, @4(ap), #48, @8(ap)
-ret
-
-PROCEDURE SelectP(VAR ml: sout_type;
-VAR m2: side type;
-VAR perm: p_ type);
-
-~e TO Vo TO TO
-
-eentry SelectP, “m<r2,r3,r4,r5>
-
-movtc #32, @12(ap), #0, @4(ap), #32, @8(ap)
-ret
-
--end
-
-D.2 MOVE »MAR: Move Matrix Subroutine
-
-External Procedures for Data Encryption Standard:
-Move matrix ml to matrix m2
-
-PROCEDURE Movem(VAR ml, m2: side_type);
-
-se we WO TE WO Ve WE
-
-eentry Movem, “m<r2,r3,r4,r5>
-movc3 #32, @4(ap), @8(ap)
-ret
-
--end
-
-- 63 -
-
+	.end

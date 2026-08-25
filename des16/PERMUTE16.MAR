@@ -1,90 +1,27 @@
-D.3 PERMUTE16.MAR: Permutation For 16 Bit DES
+	.title	PERMUTE16
 
-=e ~O TE TO WO NO WO We we
+	.entry	Permkey,^m<r2,r3,r4,r5>
+	movtc	#12,@12(ap),#0,@4(ap),#12,@8(ap)
+	ret
 
-se s6 Se
+	.entry	Permute,^m<r2,r3,r4,r5>
+	movtc	#16,@12(ap),#0,@4(ap),#16,@8(ap)
+	ret
 
-=e oOo Ve WO
+	.entry	Permk2,^m<r2,r3,r4,r5>
+	movtc	#12,@12(ap),#0,@4(ap),#12,@8(ap)
+	ret
 
-8 SE BW TO VO
+	.entry	Pickk3,^m<r2,r3,r4,r5>
+	movtc	#8,@12(ap),#0,@4(ap),#8,@8(ap)
+	ret
 
-External Procedures for 16 bit Data Encryption Standard.
-Permutate matrix ml to matrix m2 by way of permutation
-matrix perm.
+	.entry	Select,^m<r2,r3,r4,r5>
+	movtc	#8,@12(ap),#0,@4(ap),#8,@8(ap)
+	ret
 
-PROCEDURE Permkey(VAR ml: key type;
-VAR m2: key2 type;
-VAR perm: pcl_type);
+	.entry	SelectP,^m<r2,r3,r4,r5>
+	movtc	#8,@12(ap),#0,@4(ap),#8,@8(ap)
+	ret
 
--entry Permkey, “m<r2,r3,r4,r5>
-movtc #12, @12(ap), #0, @4(ap), #12, @8(ap)
-ret
-
-PROCEDURE Permute(VAR ml, m2, perm: matrix_type);
-
-eentry Permute, “m<r2,r3,r4,r5>
-movtc #16, @12(ap), #0, @4(ap), #16, @8(ap)
-ret
-
-PROCEDURE Permk2(VAR ml, m2: key2_type;
-VAR perm: pcl_type);
-
-eentry Permk2, *m<r2,r3,r4,r5>
-movtc #12, @12(ap), #0, @4(ap), #12, @8(ap)
-ret
-
-PROCEDURE Pickk3(VAR ml: key2_ type;
-VAR m2: key3_ type;
-VAR perm: pc2_type);
-
-sentry Pickk3, “m<r2,r3,r4,r5>
-
-movtc #8, @l2(ap), #0, @4(ap), #8, @8(ap)
-ret
-
-- 64 -
-
-PROCEDURE Select(VAR ml: side type;
-VAR m2: key3 type;
-VAR perm: ebit_type);
-
-™~e Wo ee WO We
-
--entry Select, *“m<r2,r3,r4,r5>
-movtc #8, @12(ap), #0, @4(ap), #8, @8 (ap)
-ret
-
-PROCEDURE SelectP(VAR ml: sout_type;
-VAR m2: side type;
-VAR perm: p_type);
-
-=e So Te SO VO
-
-eentry SelectP, “m<r2,r3,r4,r5>
-
-movtc #8, @12(ap), #0, @4(ap), #8, @8(ap)
-ret
-
--end
-
-D.4 MOVE1E6 MAR: Move Matrix For 16 Bit DES
-
-External Procedures for Data Encryption Standard:
-
-Move matrix ml to matrix m2
-
-=e GSO TO VO TO
-
-PROCEDURE Movem(VAR ml, m2: side type);
-
-=e VO
-
-eentry Movem, “m<r2,r3,r4,r5>
-movc3 #8, @4(ap), @8(ap)
-
-ret
-
--end
-
-- 65 -
-
+	.end

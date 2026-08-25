@@ -1,64 +1,47 @@
-PROCEDURE sbox(VAR m: m_type;
-key21: key2_type);
-
-Do 16 rounds of S-box function.
-
+PROCEDURE DES_BREAK(VAR message: message_type; key2: key2_type);
 VAR
-1, r, temp, a: side_ type;
-key22: key2_ type;
-sn: byte;
+  m1, m2: m_type;
 
-PROCEDURE f(n: byte;
-r: side type;
-VAR k21, k22: key2_ type;
-VAR a: side type);
+  PROCEDURE sbox(VAR m: m_type; key21: key2_type);
+  VAR
+    l, r, temp, a: side_type;
+    key22: key2_type;
+    sn: byte;
 
-{
-f function as described in FIPS specifications.
-}
-VAR
-k3, r3, Sinp: key3_type;
-is byte;
+    PROCEDURE f(n: byte; r: side_type;
+                VAR k21, k22: key2_type; VAR a: side_type);
+    VAR
+      k3, r3, sinp: key3_type;
+      i: byte;
+      sout: sout_type;
+    BEGIN
+      select(r, r3, ebit);
+      IF n MOD 2 = 1 THEN
+        ks(n, k21, k22, k3, shl1, shl2)
+      ELSE
+        ks(n, k22, k21, k3, shl1, shl2);
+      add_k3(r3, k3, sinp);
+      FOR i := 0 TO matrix_max DO
+        pick(i, sinp, sout, s[i + 1]);
+      selectp(sout, a, p)
+    END; { f }
 
-sout: sout_type;
-BEGIN
-select(r, r3, ebit); { E-bit selection }
-IF (n MOD 2 = 1) THEN { Key Selection }
-ks(n, k21, k22, k3, shill, shl12)
-BLSE
-ks(n, k22, k21, k3, shll, shl2):;
-add_k3(r3, k3, sinp); { Add two prior results }
+  BEGIN { sbox }
+    disjoin(m, l, r);
+    FOR sn := 1 TO 16 DO
+    BEGIN
+      movem(r, temp);
+      f(sn, r, key21, key22, a);
+      addm(l, a, r);
+      movem(temp, l)
+    END;
+    join(l, r, m)
+  END; { sbox }
 
-FOR i := 0 TO matrix_max DO { Pick from S-boxes }
-pick(i, sinp, sout, s{i + 1]);
-
-selectp(sout, a, p); { Do P(Soutput) permutation }
-
-END; { £ }
-
-- 127 -
-
-BEGIN { sbox }
-disjoin(m, 1, r); { Separate matrix into two halves(left and right)
-
-FOR sn := 1 TO 16 DO
-BEGIN
-
-movem(r, temp); { The meat and potatoes of DES }
-f(sn, r, key21, key22, a);
-addm(1, a, r);
-movem(temp, 1);
-END;
-join(l, r, m) { Put left and right back together }
-END; { sbox }
 BEGIN { DES_BREAK }
-prepare(message, ml);
-permute(ml, m2, ip);
-sbox(m2, key2);
-permute(m2, ml, ipi);
-unprepare(ml, message)
-
-END; { DES BREAK }
-
-~ 128 =
-
+  prepare(message, m1);
+  permute(m1, m2, ip);
+  sbox(m2, key2);
+  permute(m2, m1, ipi);
+  unprepare(m1, message)
+END; { DES_BREAK }
